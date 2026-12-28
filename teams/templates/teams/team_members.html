@@ -1,0 +1,74 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Team | TeamForge{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+    <h2 class="fw-bold welcome-text">My Team Members</h2>
+    <p class="text-muted">
+        Meet the students who have joined your projects.
+    </p>
+</div>
+
+<div class="row g-4">
+
+    {% for member in members %}
+
+    <div class="col-md-6 col-xl-4">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body p-4">
+
+                <div class="d-flex align-items-center mb-3">
+                    <div class="rounded-circle bg-primary-subtle text-primary
+                                d-flex align-items-center justify-content-center
+                                me-3"
+                         style="width: 55px; height: 55px; font-size: 23px;">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+
+                    <div>
+                        <h5 class="fw-bold mb-1">
+                            {{ member.applicant.username }}
+                        </h5>
+                        <span class="badge bg-success">Team Member</span>
+                    </div>
+                </div>
+
+                <hr>
+
+                <p class="text-muted small mb-1">Project</p>
+                <h6 class="fw-bold">
+                    {{ member.project.title }}
+                </h6>
+
+                <p class="text-muted small mb-1">Application Date</p>
+                <p>
+                    {{ member.applied_at|date:"d M Y" }}
+                </p>
+
+            </div>
+        </div>
+    </div>
+
+    {% empty %}
+
+    <div class="col-12">
+        <div class="text-center bg-light rounded-4 p-5">
+            <i class="bi bi-people display-3 text-muted"></i>
+            <h4 class="fw-bold mt-3">No Team Members Yet</h4>
+            <p class="text-muted">
+                Accept student applications to build your team.
+            </p>
+            <a href="{% url 'my_applications' %}" class="btn btn-primary">
+                Manage Applications
+            </a>
+        </div>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

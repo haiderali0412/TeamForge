@@ -1,0 +1,152 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Login | TeamForge{% endblock %}
+
+{% block content %}
+
+<style>
+    .login-wrapper {
+        max-width: 480px;
+        margin: 35px auto;
+    }
+
+    .login-icon {
+        width: 75px;
+        height: 75px;
+        background: #dbeafe;
+        color: #2563eb;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 35px;
+        margin: 0 auto 20px;
+    }
+
+    .login-form input:not([type="checkbox"]) {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #dce2eb;
+        border-radius: 9px;
+        margin-top: 7px;
+        margin-bottom: 18px;
+   }
+
+    .login-form .form-check {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .login-form .form-check-input {
+        width: 16px !important;
+        height: 16px;
+        padding: 0;
+        margin: 0;
+        float: none;
+        flex-shrink: 0;
+    }
+
+    .login-form .form-check-label {
+        margin: 0;
+   }
+
+
+    .login-form input:focus {
+        outline: none;
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px #dbeafe;
+    }
+
+    .login-form label {
+        font-weight: 600;
+    }
+</style>
+
+<div class="login-wrapper">
+
+    <div class="text-center mb-4">
+
+        <div class="login-icon">
+            <i class="bi bi-person-lock"></i>
+        </div>
+
+        <h2 class="fw-bold welcome-text">Welcome Back!</h2>
+
+        <p class="text-muted">
+            Login to continue your TeamForge journey.
+        </p>
+
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4">
+
+        <div class="card-body p-4 p-md-5">
+
+            <h5 class="fw-bold mb-4">Login to Your Account</h5>
+
+            <form method="POST" class="login-form">
+
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                {% for field in form %}
+
+                    <div>
+                        <label>{{ field.label }}</label>
+
+                        {{ field }}
+
+                        {% for error in field.errors %}
+                            <div class="text-danger small">
+                                {{ error }}
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                {% endfor %}
+                <div class="d-flex justify-content-between align-items-center mb-3">
+
+                    <div class="form-check">
+                    <input class="form-check-input"
+                    type="checkbox"
+                    name="remember_me"
+                    id="remember_me">
+                    <label class="form-check-label" for="remember_me">Remember me</label>
+                </div>
+
+                    <a href="{% url 'password_reset' %}"
+                    class="text-primary text-decoration-none small">Forgot password?</a>
+
+                </div>
+
+                <button type="submit"
+                        class="btn btn-primary w-100 py-2 mt-2">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>
+                    Login
+                </button>
+
+            </form>
+
+            <hr class="my-4">
+
+            <p class="text-center text-muted mb-0">
+                Don't have an account?
+                <a href="{% url 'register' %}"
+                   class="text-primary fw-semibold text-decoration-none">
+                    Create Account
+                </a>
+            </p>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

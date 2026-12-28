@@ -1,0 +1,71 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Profile | TeamForge{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="mb-4">
+        <h2 class="fw-bold">My Profile</h2>
+        <p class="text-muted">
+            Manage your personal information and showcase your skills.
+        </p>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body p-4">
+
+            <div class="mb-4">
+                <h5 class="fw-bold">Student Information</h5>
+                <p class="text-muted small">
+                    Complete your profile so other students can know about you.
+                </p>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <!-- Registered Email Address -->
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">
+                        Email Address
+                    </label>
+                    <input type="email"
+                           class="form-control"
+                           value="{{ request.user.email }}"
+                           readonly>
+                </div>
+
+                {% for field in form %}
+                    <div class="mb-3">
+
+                        <label class="form-label fw-semibold">
+                            {{ field.label }}
+                        </label>
+
+                        {{ field }}
+
+                        {% for error in field.errors %}
+                            <div class="text-danger small mt-1">
+                                {{ error }}
+                            </div>
+                        {% endfor %}
+
+                    </div>
+                {% endfor %}
+
+                <button type="submit" class="btn btn-primary px-4 py-2">
+                    <i class="bi bi-save me-2"></i>
+                    Save Profile
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

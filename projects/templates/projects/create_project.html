@@ -1,0 +1,78 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Create Project | TeamForge{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+    <h2 class="fw-bold welcome-text">Create a New Project</h2>
+    <p class="text-muted">
+        Share your idea and find talented teammates to build it with you.
+    </p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body p-4 p-md-5">
+
+                <div class="mb-4">
+                    <h5 class="fw-bold">Project Information</h5>
+                    <p class="text-muted small">
+                        Enter the details about your project.
+                    </p>
+                </div>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    {% for field in form %}
+                        <div class="mb-4">
+
+                            <label class="form-label fw-semibold">
+                                {{ field.label }}
+                            </label>
+
+                            {{ field }}
+
+                            {% if field.help_text %}
+                                <div class="form-text">
+                                    {{ field.help_text }}
+                                </div>
+                            {% endif %}
+
+                            {% for error in field.errors %}
+                                <div class="text-danger small">
+                                    {{ error }}
+                                </div>
+                            {% endfor %}
+
+                        </div>
+                    {% endfor %}
+
+                    <div class="d-flex gap-2 flex-wrap">
+
+                        <button type="submit" class="btn btn-primary px-4">
+                            <i class="bi bi-plus-circle me-1"></i>
+                            Publish Project
+                        </button>
+
+                        <a href="{% url 'project_list' %}"
+                           class="btn btn-outline-secondary px-4">
+                            Cancel
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
+
